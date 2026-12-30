@@ -1,0 +1,73 @@
+# BIOVERSE 4.1 — The Living Atlas
+
+**Designed & Developed by Shubham Sanjay Shewalkar**
+
+Local-first educational anatomy and physiology. This is an independent distribution candidate, not a public launch. Visualization and self-study only: no diagnostic, therapeutic or clinical use. The illustrative simulations and assessments are not validated medical instruments.
+
+## Explore
+
+- Gallery, original male and female specimens and a detailed male Atlas built directly from BodyParts3D. Select, search, isolate, clip, bookmark or compare; explore six independently loaded layers. 1,648 selectable groups represent 2,214 source objects, **not** 1,648 distinct complete organs.
+- Eight organ monographs with ten interactive reference views, Journey Within, Beyond the Visible and Disease Lab. Anatomy varies by source and specimen.
+- Six guided pathways with 18 lessons, 54 guided stops and 54 checks. The practical assesses **36** curated targets, not the entire catalog. Nervous-system exercises use central structures; respiratory exercises use airways.
+- Six physiological simulations, joint exploration, guided local BioGuide answers, revision scheduling, adaptive practice, private local progress and JSON backup/restore. AI and accounts are not required. Use this edition's own backups; other catalogs have different identifiers.
+
+**Coverage matters.** The detailed Atlas lacks some superficial facial anatomy and continuous lung surfaces. Use the original body or lung monograph for lung shape. Four heart targets represent blood spaces. The 97-part brain is regional. The stomach view shows an external surface and neighbours, not mucosal dissection. Kidney papilla labels conflict with publisher notes and should not be taught as confirmed. Display colors and groupings are interpretive; the fitted female body is not a scan of a single individual.
+
+## Run locally
+
+Use current Node 22.12+ or 24 with npm (verified on Node 24.12.0). From this directory:
+
+~~~sh
+npm ci
+npm run dev
+~~~
+
+Open http://127.0.0.1:5181/ in a WebGL2 browser. The atlas is at /#atlas; /#learn, /#learn/progress, /#exam and /#lab/nervous are direct entry points. Leave VITE_API_BASE_URL unset for static-only operation. Browser storage is per origin; clearing site data erases unsaved progress. The frontend uses React, TypeScript, Zustand, Three.js, React Three Fiber, Meshopt and Vite. No separate model download is needed to use the included edition.
+
+## Verify
+
+~~~sh
+npm run typecheck
+npm test
+npx playwright install chromium
+npm run test:e2e
+npm run build
+node scripts/test-staging.mjs
+node scripts/check-routes.mjs
+npm audit
+python scripts/check-history.py
+python scripts/scan-secrets.py
+~~~
+
+Use a full Git clone for the history checks. Install Gitleaks separately and place it on PATH or set GITLEAKS_BINARY. The scanner reports status, not secrets. The local build checks the exact approved input tree and generated output. The publication gate is separate and intentionally closed. See [release notes](RELEASE.md).
+
+Optional Python backend: use an isolated environment with Python 3.11–3.14 (local verification: 3.14.11). Example PowerShell:
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt pip-audit
+python -m pip check
+pip-audit --local
+# Test only: supply an isolated, disposable Redis database for the live integration cases.
+$env:BIOVERSE_TEST_REDIS_URL='redis://127.0.0.1:6379/15'
+Push-Location backend
+python -m pytest tests -q
+Pop-Location
+node scripts/check-csp.mjs
+$env:BIOVERSE_CORS_ORIGINS='http://127.0.0.1:5181'
+python -m uvicorn app.main:app --app-dir backend --no-proxy-headers --host 127.0.0.1 --port 8000
+~~~
+
+The CSP check uses separate loopback ports and a local same-origin test proxy, not a hosted service. For local API development only, point the Vite development process at http://127.0.0.1:8000 using VITE_API_BASE_URL. No provider key belongs in a Vite variable. No cloud account is needed for the static application.
+
+## Rights and reproducibility
+
+Application credit is **not** ownership of the anatomical models. No general open-source license for the application code is granted by the asset licenses. Preserve source notices and changes when reusing the data. See [anatomical credits](public/anatomy-credits.txt), [package attribution](public/open-anatomy-ATTRIBUTION.md.txt), [model terms](public/open-anatomy-LICENSE-MODELS.md.txt), [software and font notices](public/third-party.txt), [model lineage](public/model-sources.json) and [per-object crosswalk](public/body-sources.json). The latter maps each detailed ID to one or more rows: element ID, SHA-256 of the uncompressed OBJ, concept ID, representation ID, original English label.
+
+To reproduce rather than simply run the models:
+
+1. Use [DBCLS](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/) to obtain isa_BP3D_4.0_obj_99.zip, isa_element_parts.txt and partof_element_parts.txt. [Input hashes](scripts/source-hashes.json) pin the reviewed bytes even if LATEST changes. Do not silently substitute another version.
+2. In the same **external** input folder place the seven original HRA GLBs from the versioned links in the credits, retaining their CDN filenames. Install the locked npm dependencies for the two prebuilt package bodies. The check verifies package outputs, not every upstream fitting step.
+3. With Python 3.11, NumPy 1.26.4 and the Node gltfpack 1.3.0 CLI installed in separate tooling environments, run `python scripts/check-sources.py INPUT_FOLDER ABSOLUTE_PATH_TO_GLTFPACK_CLI_JS`. This builds into temporary storage, compares all 19 GLBs and checks both catalog files and the object map. No download or automatic approval occurs.
+4. The [builder](scripts/bodyparts.py) converts millimetres/Z-up, filters unnamed, hair and a duplicated hyoid object, combines named parts including liver segments, assigns display layers and compresses named meshes. Reduction targets are 48% for the detailed body and 17% for overview layers, not guaranteed per-part ratios. Focused views use full selected source topology before quantization. Re-review changes rather than regenerating the allowlist automatically.
