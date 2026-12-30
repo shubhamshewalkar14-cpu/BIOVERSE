@@ -2,6 +2,14 @@
 
 Designed & Developed by Shubham Sanjay Shewalkar. Educational use only; nonclinical, no clinical validation or endorsement. This is not authorization to make the repository public.
 
+## Phase 9: static release preflight
+
+- Independent starting commit: 0cce8c4ab06c7d82a1636f25ed82ed58e94fe830. Phase 9 changes documentation, Vercel settings and verification tooling, not application behavior or the anatomical material. Exact intended GitHub destination: shubhamshewalkar14-cpu/BIOVERSE. An authenticated read-only lookup did not find an existing repository at that name. No remote was created.
+- Reproduced all 19 GLBs from the pinned source inputs and matched the object provenance and catalog outputs. The committed history contains one independent root and no ancestor or commit object from the private edition. Shared blobs are reviewed, identical candidate source or retained licensed content, not imported private history. No screenshot is in the proposed commit.
+- Typecheck, 80 unit tests and the 93-file production build passed. **30/30** Playwright checks passed against the built static site with the configured local security headers, without an API or provider. This run covered mobile, all six simulations, offline BioGuide, guided learning, examinations and browser-local progression/review. **45/45** backend regression tests passed separately, including local Redis; Redis is not part of the static site. **155/155** total tests. One TestClient deprecation warning remains.
+- Local transport checks matched all 26 public payloads, including 19 named GLBs and 59,495,648 decoded GLB bytes. Verified GLB media type, revalidation, CSP, noindex and missing asset/API 404s. Local loopback sequential GLB requests (full body) took 2?60 ms in the browser-suite run; no hosted inference. No known npm or Python dependency vulnerabilities reported in the Phase 9 scan (56 Python packages); Gitleaks redacted source/history checks passed.
+- The deployment configuration disables automatic Git deployment and retains the owner approval preflight. No GitHub URL is live for this candidate; Vercel URLs, deployment identifiers and hosted results are pending separate approvals. See the [deployment guide](DEPLOYMENT_GUIDE.md) and [production status](PRODUCTION_READINESS.md).
+
 ## Decision
 
 **GO for local evaluation. NO-GO for publication until explicit owner approval.** No remote, hosted service or paid plan was needed. Use this standalone repository, not a parent directory, unrelated Git history, a shared asset folder, screenshots or an existing build directory. Keep application code rights separate from the licenses below. Decide whether to grant an application software license before inviting redistribution. Do not imply that the whole application is CC BY or MIT.

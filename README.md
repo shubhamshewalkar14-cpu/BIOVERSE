@@ -13,6 +13,12 @@ Local-first educational anatomy and physiology. This is an independent distribut
 
 **Coverage matters.** The detailed Atlas lacks some superficial facial anatomy and continuous lung surfaces. Use the original body or lung monograph for lung shape. Four heart targets represent blood spaces. The 97-part brain is regional. The stomach view shows an external surface and neighbours, not mucosal dissection. Kidney papilla labels conflict with publisher notes and should not be taught as confirmed. Display colors and groupings are interpretive; the fitted female body is not a scan of a single individual.
 
+## Architecture
+
+`src/components/` contains the gallery, Atlas, laboratory, guidance and study views. React and Zustand manage views and browser-local learning state. Three.js and React Three Fiber load the audited GLBs from the same origin, independently by anatomical layer. The production Vite build ships hashed JavaScript and a separately verified inventory of anatomical files and notices. The optional FastAPI service is outside the static build; it is not needed for the curated BioGuide, lessons, examinations or local learning.
+
+See [production readiness](PRODUCTION_READINESS.md), [deployment and rollback](DEPLOYMENT_GUIDE.md) and [test evidence](RELEASE.md).
+
 ## Run locally
 
 Use current Node 22.12+ or 24 with npm (verified on Node 24.12.0). From this directory:
@@ -33,6 +39,7 @@ npx playwright install chromium
 npm run test:e2e
 npm run build
 node scripts/test-staging.mjs
+node scripts/check-static.mjs --browser
 node scripts/check-routes.mjs
 npm audit
 python scripts/check-history.py

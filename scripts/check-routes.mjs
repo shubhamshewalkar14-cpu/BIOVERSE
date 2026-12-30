@@ -4,10 +4,12 @@ import { preview } from 'vite';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-const origin = 'http://127.0.0.1:4197';
+const remote = process.env.BASE_URL && new URL(process.env.BASE_URL);
+assert(!remote || remote.protocol === 'https:', 'Use HTTPS for a remote check');
+const origin = remote ? remote.origin : 'http://127.0.0.1:4197';
 const rules = JSON.parse(readFileSync('vercel.json', 'utf8')).headers;
 const headers = Object.fromEntries(rules.find(r => r.source === '/(.*)').headers.map(h => [h.key, h.value]));
-const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 4197, strictPort: true, headers } });
+const server = !remote && await preview({ configFile: false, preview: { host: '127.0.0.1', port: 4197, strictPort: true, headers } });
 const failures = [];
 const systems = ['skeletal', 'muscular', 'cardiovascular', 'nervous', 'respiratory', 'digestive'];
 const organs = { heart: [14], brain: [97], lungs: [58], liver: [26], kidneys: [22,24], stomach: [4], eyes: [23,23], spine: [50] };
@@ -16,6 +18,12 @@ try {
   browser = await chromium.launch({ args: ['--enable-gpu', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: {width: 390, height: 844}, hasTouch: true, reducedMotion: 'reduce' });
   page.setDefaultTimeout(45000);
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (['https:', 'http:'].includes(url.protocol) && (url.origin !== origin || url.pathname.startsWith('/api/'))) {
+      failures.push('unexpected network dependency');
+    }
+  });
   page.on('pageerror', e => failures.push(e.name));
   page.on('response', r => { if (r.status() >= 400) failures.push(r.status()); });
   await page.exposeFunction('reportCsp', directive => failures.push(directive));
@@ -73,5 +81,5 @@ try {
   console.log(count, 'guided stops and', specimens, 'interactive reference specimens passed.');
 } finally {
   await browser?.close();
-  await server.close();
+  await server?.close?.();
 }
