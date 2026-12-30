@@ -2,7 +2,7 @@
 
 **Designed & Developed by Shubham Sanjay Shewalkar**
 
-Local-first educational anatomy and physiology. This is an independent distribution candidate, not a public launch. Visualization and self-study only: no diagnostic, therapeutic or clinical use. The illustrative simulations and assessments are not validated medical instruments.
+Local-first educational anatomy and physiology. This is the separate public source edition. Cloud deployment is not part of this release. Visualization and self-study only: no diagnostic, therapeutic or clinical use. The illustrative simulations and assessments are not validated medical instruments.
 
 ## Explore
 
@@ -70,7 +70,7 @@ The CSP check uses separate loopback ports and a local same-origin test proxy, n
 
 ## Rights and reproducibility
 
-Application credit is **not** ownership of the anatomical models. No general open-source license for the application code is granted by the asset licenses. Preserve source notices and changes when reusing the data. See [anatomical credits](public/anatomy-credits.txt), [package attribution](public/open-anatomy-ATTRIBUTION.md.txt), [model terms](public/open-anatomy-LICENSE-MODELS.md.txt), [software and font notices](public/third-party.txt), [model lineage](public/model-sources.json) and [per-object crosswalk](public/body-sources.json). The latter maps each detailed ID to one or more rows: element ID, SHA-256 of the uncompressed OBJ, concept ID, representation ID, original English label.
+The [MIT License](LICENSE.txt) applies only to the original BIOVERSE application source code that Shubham Sanjay Shewalkar has the right to license. It does not apply to third-party anatomical models, catalogs, source datasets, fonts, dependencies or other third-party materials. Those materials keep their own terms, copyrights, attribution and redistribution conditions. Preserve source notices and changes when reusing the data. See [anatomical credits](public/anatomy-credits.txt), [package attribution](public/open-anatomy-ATTRIBUTION.md.txt), [model terms](public/open-anatomy-LICENSE-MODELS.md.txt), [software and font notices](public/third-party.txt), [model lineage](public/model-sources.json) and [per-object crosswalk](public/body-sources.json). The latter maps each detailed ID to one or more rows: element ID, SHA-256 of the uncompressed OBJ, concept ID, representation ID, original English label.
 
 To reproduce rather than simply run the models:
 

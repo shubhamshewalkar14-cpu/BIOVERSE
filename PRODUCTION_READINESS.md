@@ -3,8 +3,8 @@
 | Gate | Status |
 |---|---|
 | Standalone candidate local verification | See [release evidence](RELEASE.md); private application untouched |
-| Source-code licensing | Owner decision pending; no new application grant |
-| Public repository creation and push | Held for explicit owner approval |
+| Source-code licensing | Owner-approved [MIT License](LICENSE.txt) for original application source only |
+| Public repository creation and push | Owner approved the [separate public source repository](https://github.com/shubhamshewalkar14-cpu/BIOVERSE) |
 | Vercel preview | Held for separate approval; no hosted evidence yet |
 | Production promotion | No-go before preview verification and explicit owner approval |
 | Indexing | Noindex in the proposed configuration; no submissions |
