@@ -1,0 +1,44 @@
+{
+  "min": [
+    -0.3341189880371094,
+    -0.07811119842529297,
+    -0.045247600555419924
+  ],
+  "max": [
+    0.33282501220703126,
+    1.6413599853515626,
+    0.2467830047607422
+  ],
+  "layers": {
+    "muscles": {
+      "structures": 406,
+      "bytes": 3496008,
+      "triangles": 440960
+    },
+    "nerves": {
+      "structures": 131,
+      "bytes": 678848,
+      "triangles": 108890
+    },
+    "organs": {
+      "structures": 225,
+      "bytes": 1473788,
+      "triangles": 203374
+    },
+    "skeleton": {
+      "structures": 244,
+      "bytes": 779908,
+      "triangles": 111444
+    },
+    "skin": {
+      "structures": 2,
+      "bytes": 210396,
+      "triangles": 40648
+    },
+    "vessels": {
+      "structures": 640,
+      "bytes": 1972480,
+      "triangles": 334378
+    }
+  }
+}

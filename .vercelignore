@@ -1,0 +1,6 @@
+backend/
+tests/
+render.yaml
+.git/
+.work/
+.env*

@@ -1,0 +1,110 @@
+{
+  "status": "cleared",
+  "scope": "Only the listed public-edition files under their recorded licenses. Not authorization to publish.",
+  "allowedAssets": [
+    {
+      "path": "public/anatomy-credits.txt",
+      "sha256": "f1788bb79c15fa7f0878e8e627e5d730d46c016c2e8ac0577e3ab365c6f1c5bb"
+    },
+    {
+      "path": "public/body-sources.json",
+      "sha256": "d50468c074cad8ec97803698911fdc6c4724ce7f063afeea952a8192ac5a313b"
+    },
+    {
+      "path": "public/model-sources.json",
+      "sha256": "e2cc8ef672a9bfa892828280c99d821c4cf6ebe8c929649fd4b28050a35b51f8"
+    },
+    {
+      "path": "public/models/anatomy-female.glb",
+      "sha256": "2eee011f8cb7a189af0757f5e287754e84276dd084faeb2daca45572942f4ce2"
+    },
+    {
+      "path": "public/models/anatomy-male.glb",
+      "sha256": "25248bef02f0ca43eedbd25231f8b6f9681865a57016f9d5e352d407407336c7"
+    },
+    {
+      "path": "public/models/bp-brain.glb",
+      "sha256": "ff9ed1d5823711372e9135a393b81866d8777faa48c160688b2d4701b202c7ec"
+    },
+    {
+      "path": "public/models/bp-male.glb",
+      "sha256": "bc004471aa14b6f89e335d7988d2497af1999e079cd50fc6c987112b9daf5797"
+    },
+    {
+      "path": "public/models/bp-overview/muscles.glb",
+      "sha256": "394efffbf9a53ac9ce4b3ffb52924c2884ff177bfe0cac2f3a0b2fb02377b211"
+    },
+    {
+      "path": "public/models/bp-overview/nerves.glb",
+      "sha256": "6b213730724a2bf3966ea0dab62d5aafd46b0580de7d1189f9ddd4a7f8b3b497"
+    },
+    {
+      "path": "public/models/bp-overview/organs.glb",
+      "sha256": "a5be4b676a9571b571621972d55654319c9d798f3b0d4639de09bc3c610ffb55"
+    },
+    {
+      "path": "public/models/bp-overview/skeleton.glb",
+      "sha256": "2d52ec7cced7d638040ce619a09ec28e5c7193ed8d9891569dd84e7589930f90"
+    },
+    {
+      "path": "public/models/bp-overview/skin.glb",
+      "sha256": "d9e26ac0539d8d0dedc8b2e6ec547cbbeb13e5777d7ad408abc959b6b9e2c9f3"
+    },
+    {
+      "path": "public/models/bp-overview/vessels.glb",
+      "sha256": "052de4c96efb6541e5e617e645648854f6d556e3313209927f05c54a34c9489d"
+    },
+    {
+      "path": "public/models/bp-spine.glb",
+      "sha256": "99e33ce6e10ff7649ff6038d44e4ce75607c15b7b97c94480330aa1a259f45a9"
+    },
+    {
+      "path": "public/models/bp-stomach.glb",
+      "sha256": "9fc3606f57a7c72c65102e939d605b87ca463223859bca238eb5344e8c849caa"
+    },
+    {
+      "path": "public/models/hra-eye-male-left.glb",
+      "sha256": "40975b8b23721becd9f702230a982b1d9e236536b41bc165e4e7f5e1ab3131fc"
+    },
+    {
+      "path": "public/models/hra-eye-male-right.glb",
+      "sha256": "f7173eb90f20f05433654fff1e4467ef42b65dc20456155fb03c2edb9a78b2b0"
+    },
+    {
+      "path": "public/models/hra-heart-male.glb",
+      "sha256": "689df039c8bc264ea06a44cd926762976f0666c0ff2dc532d046409b185e6b0c"
+    },
+    {
+      "path": "public/models/hra-kidney-male-left.glb",
+      "sha256": "3e170ad0e77dda8df9865adfb148b13bef21c6fda8029cb33d390fa0789a3d4c"
+    },
+    {
+      "path": "public/models/hra-kidney-male-right.glb",
+      "sha256": "4ca0cd5170386eb0b7fdc0ffc4c7a315263962501cc9d4ba01b2bc2336d9265b"
+    },
+    {
+      "path": "public/models/hra-liver-male.glb",
+      "sha256": "8e4c38293cfdb6b4f47ef2930c7f4af9e37b9144d1cf26d07c8f12c5045eb404"
+    },
+    {
+      "path": "public/models/hra-lung-male.glb",
+      "sha256": "c2e6a8cc22822cd157da5a34f0e53ee4ce27a6f3a91b3bcf3019f07f54a1d87f"
+    },
+    {
+      "path": "public/open-anatomy-ATTRIBUTION.md.txt",
+      "sha256": "b475f7b6fd323fde3975fab134e87f44aae82b883976e920e95d7d2ffe07773b"
+    },
+    {
+      "path": "public/open-anatomy-LICENSE-MODELS.md.txt",
+      "sha256": "7bdd2b232ffb4715f884788b97fb136b87814ae5d3f8bd2152f324c27e24b69c"
+    },
+    {
+      "path": "public/open-anatomy-LICENSE.txt",
+      "sha256": "293abeb33eda2a28cfa794d90bae6b7a05299983b894754de12c32c1e47fd52d"
+    },
+    {
+      "path": "public/third-party.txt",
+      "sha256": "e610570a463b3a06ea1506f8d525aeb6fbdeba78c25c5514cef88804611f8b43"
+    }
+  ]
+}

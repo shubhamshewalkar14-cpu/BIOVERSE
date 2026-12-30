@@ -1,0 +1,70 @@
+BIOVERSE 4.1 | Anatomical material — separate from application authorship
+Designed & Developed by Shubham Sanjay Shewalkar
+Educational visualization only, not clinical data. No warranty, diagnosis or endorsement.
+Anatomical models and adapted catalog: CC Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/ · https://creativecommons.org/licenses/by/4.0/legalcode
+Credit the named authors, retain notices and source links, and identify changes.
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+Kousaku Okubo / DBCLS · BodyParts3D 4.0
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://dbarchive.biosciencedbc.jp/update_histories/180
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/
+BIOVERSE adapted the is_a 99% OBJ distribution: selected objects, combined named parts,
+classified, converted coordinates, assigned IDs and display colors, simplified body
+and overview meshes and compressed geometry. Some systems and surfaces are absent.
+See /body-sources.json for [element ID, source OBJ SHA256, concept ID,
+representation ID, original name] for each interactive ID. /model-sources.json maps every GLB.
+
+Package bodies (unchanged GLBs) and standard catalog: MervinR07, open-anatomy-3d 0.1.0
+https://github.com/MervinR07/open-anatomy-3d/tree/534c0e1c3173b91af828904b9d06fecccd55ec15
+Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0);
+female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0);
+female body: MakeHuman (CC0). Modified by open-anatomy-3d
+(https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
+See /open-anatomy-ATTRIBUTION.md.txt and /open-anatomy-LICENSE-MODELS.md.txt.
+MakeHuman bundled assets: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+https://creativecommons.org/publicdomain/zero/1.0/
+Female reference set v1.10: Kristen Browne and Heidi Schlehlein (2026)
+https://doi.org/10.48539/HBM637.DWBM.744 · https://lod.humanatlas.io/ref-organ/united-female/v1.10/
+
+Visible Human inputs: Courtesy of the U.S. National Library of Medicine.
+This application does not reflect the most current/accurate NLM data. No NLM endorsement.
+https://datadiscovery.nlm.nih.gov/Diagnostic-Imaging/Visible-Human-Project/ux2j-9i9a
+https://www.nlm.nih.gov/databases/download/terms_and_conditions.html
+NLM makes no warranty of accuracy or completeness. See linked terms.
+HRA individual male reference organs: Kristen Browne and Heidi Schlehlein (2024),
+HuBMAP / Cyberinfrastructure for Network Science Center, Indiana University, CC BY 4.0.
+BIOVERSE changes: application colors, labels and interaction. Heart and liver file bytes
+unchanged. Eye, kidney and lung files repacked with gltfpack 1.3.0 (Meshopt, 16-bit
+positions). Kidney papilla names conflict with the version notes; not verified labels.
+
+eye-male-left v1.3 · https://doi.org/10.48539/HBM769.RWTZ.963
+https://lod.humanatlas.io/ref-organ/eye-male-left/v1.3/
+https://cdn.humanatlas.io/digital-objects/ref-organ/eye-male-left/v1.3/assets/3d-vh-m-eye-l.glb
+
+eye-male-right v1.3 · https://doi.org/10.48539/HBM272.VPJG.573
+https://lod.humanatlas.io/ref-organ/eye-male-right/v1.3/
+https://cdn.humanatlas.io/digital-objects/ref-organ/eye-male-right/v1.3/assets/3d-vh-m-eye-r.glb
+
+heart-male v1.3 · https://doi.org/10.48539/HBM564.WKNG.249
+https://lod.humanatlas.io/ref-organ/heart-male/v1.3/
+https://cdn.humanatlas.io/digital-objects/ref-organ/heart-male/v1.3/assets/3d-vh-m-heart.glb
+
+kidney-male-left v1.3 · https://doi.org/10.48539/HBM759.JKKF.434
+https://lod.humanatlas.io/ref-organ/kidney-male-left/v1.3/
+https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb
+
+kidney-male-right v1.3 · https://doi.org/10.48539/HBM364.QTSC.334
+https://lod.humanatlas.io/ref-organ/kidney-male-right/v1.3/
+https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb
+
+liver-male v1.2 · https://doi.org/10.48539/HBM896.WMSL.867
+https://lod.humanatlas.io/ref-organ/liver-male/v1.2/
+https://cdn.humanatlas.io/digital-objects/ref-organ/liver-male/v1.2/assets/3d-vh-m-liver.glb
+
+lung-male v1.4 · https://doi.org/10.48539/HBM532.KLZD.394
+https://lod.humanatlas.io/ref-organ/lung-male/v1.4/
+https://cdn.humanatlas.io/digital-objects/ref-organ/lung-male/v1.4/assets/3d-vh-m-lung.glb
+
+Software and font terms: /third-party.txt
