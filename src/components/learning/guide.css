@@ -1,0 +1,50 @@
+.guide .exam-layout { grid-template-columns: minmax(0, 1.45fr) minmax(480px, 1fr); }
+.guide .exam-sheet { width: min(86%, 560px); padding: 26px 0; }
+.guide .sheet-top { padding-bottom: 8px; gap: 8px; }
+.guide .sheet-top .save-lesson { background: none; color: var(--crimson); justify-content: center; }
+.guide .lesson-name { font: 500 clamp(22px, 2vw, 30px)/1.12 var(--font-display); letter-spacing: -.04em; color: var(--gallery-ink); margin: 20px 0 6px; }
+.guide .objective { font-size: 14px; }
+.lesson-timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 24px 0; }
+.lesson-timeline button { border-top: 2px solid #252622; text-align: left; font: 11px/1.4 var(--font-mono); padding: 6px 0; }
+.lesson-timeline button span { display: block; font-size: 10px; }
+.lesson-timeline [aria-current] { color: #ae2828; border-color: currentColor; }
+.guide .lesson-timeline button:disabled { opacity: 1; color: #706b61; border-color: #bdb9b0; }
+.guide .exam-sheet h2 { font-size: clamp(30px, 2.7vw, 46px); margin: 0 0 12px; }
+.guide .clue { margin: 8px 0 14px; color: #a22b2b; }
+.guide .relation { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--crimson); }
+.guide-layers { margin-top: 22px; }
+.lesson-tools, .guide-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.lesson-tools { margin: 10px 0 16px; }
+.lesson-tools button, .guide-nav button { display: flex; align-items: center; gap: 5px; min-height: 42px; font: 500 14px var(--font-display); }
+.lesson-tools button:last-child { margin-left: auto; }
+.guide-nav { border-top: 1px solid var(--gallery-rule-strong); padding-top: 16px; margin: 20px 0; }
+.guide-nav button:has(svg.lucide-arrow-right) { padding: 0 18px; margin-left: auto; color: white; background: var(--crimson); }
+.guide .guide-nav button:has(svg.lucide-arrow-right):hover { color: white; background: #902020; }
+.guide .source { color: #655d54; font: 11px/1.5 var(--font-mono); border-bottom: 1px solid #bdb9b0; }
+.guide-pin { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; background: #c4352a; border: 2px solid #fff6ec; box-shadow: 0 0 0 4px #10101033; }
+.guide-pin span { display: block; position: absolute; left: 5px; bottom: 54px; width: max-content; max-width: 195px; padding: 7px 11px; color: #f5f3ee; background: #131514ef; font: 12px/1.35 var(--font-mono); border-left: 2px solid #ec5a41; }
+.guide-pin::before { content: ''; position: absolute; width: 1px; height: 43px; bottom: 11px; left: 5px; background: #fff6ec; }
+.guide-pin.pin-left span { right: 3px; left: auto; border-left: 0; border-right: 2px solid #ec5a41; }
+.guide-pin.pin-below span { bottom: auto; top: 54px; }
+.guide-pin.pin-below::before { bottom: auto; top: 11px; }
+@media(max-width: 850px) {
+  .guide .specimen { height: clamp(250px, 33svh, 430px); }
+  .guide .exam-sheet { width: 90%; padding: 10px 0 36px; }
+  .guide .sheet-top { font-size: 9px; letter-spacing: .06em; }
+  .guide .lesson-name { margin-top: 13px; }
+  .guide .objective { font-size: 13px; }
+  .lesson-timeline { margin: 12px 0; }
+  .lesson-timeline button { font-size: clamp(9px,2.55vw,11px); }
+  .guide .exam-sheet h2 { font-size: 28px; }
+  .guide .clue { font-size: 22px; margin-bottom: 8px; }
+  .guide .exam-sheet p:not(.lesson-name,.clue) { font-size: 14px; line-height: 1.45; }
+  .guide-layers { margin-top: 10px; }
+  .guide-nav, .lesson-tools { gap: 6px 10px; margin: 8px 0; }
+  .guide-nav { position: sticky; bottom: 0; background: var(--gallery-bg); padding: 8px 0; z-index: 4; }
+  .guide .exam-sheet button, .guide .exam-sheet input { scroll-margin-block: 76px; }
+  .guide-nav button, .lesson-tools button { font-size: 13px; }
+  .guide .guide-nav button:has(svg.lucide-arrow-right) { padding: 0 10px; }
+  .guide-pin span { font-size: 10px; bottom: 38px; left: 5px; max-width: 130px; }
+  .guide-pin::before { height: 27px; }
+  .guide-pin.pin-below span { top: 38px; }
+}

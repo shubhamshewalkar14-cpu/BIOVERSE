@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: bioverse-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --no-proxy-headers --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: BIOVERSE_ENV
+        value: production
+      - key: BIOVERSE_CORS_ORIGINS
+        sync: false
+      - key: BIOVERSE_REDIS_URL
+        sync: false
+      - key: BIOVERSE_TRUSTED_PROXY_IPS
+        sync: false

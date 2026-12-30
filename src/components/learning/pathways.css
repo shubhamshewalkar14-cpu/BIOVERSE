@@ -1,0 +1,46 @@
+.paths, .guide-history { font-family: var(--font-display); }
+.paths button, .guide-history button, .save-lesson { cursor: pointer; }
+.paths-title, .path-index button, .path-lessons > div, .guide-history > div {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.paths-title { flex-wrap: wrap; margin-bottom: 22px; }
+.paths-title h2 { font-size: clamp(36px, 3.6vw, 58px); letter-spacing: -.055em; line-height: 1; }
+.paths-title em { font: italic 500 1.1em var(--font-serif); color: var(--crimson); }
+.paths-title button, .paths-title span, .paths small, .paths b {
+  display: inline-flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .11em; font: 400 11px var(--font-mono);
+}
+.paths-title button, .path-lessons small { color: var(--crimson); }
+.paths-body { display: grid; grid-template-columns: 30% 1fr; gap: 5%; padding-bottom: 32px; border-bottom: 1px solid var(--gallery-rule-strong); }
+.path-index { background: #171a19; color: var(--body-ink); padding: 8px 22px; display: grid; }
+.path-index button { font-size: clamp(16px, 1.4vw, 22px); border-bottom: 1px solid var(--body-rule); text-align: left; padding: 14px 0; }
+.path-index small { color: #b9b6ae; }
+.path-index small:last-child { margin-left: auto; }
+.path-index button[aria-pressed=true], .path-index button[aria-pressed=true] small, .path-index button:hover { color: #ff8976; }
+.path-index button:focus-visible { outline-color: #ff8976; }
+.path-lessons { display: grid; border-top: 1px solid var(--gallery-rule-strong); }
+.path-lessons > div { border-bottom: 1px solid var(--gallery-rule-strong); }
+.path-lessons > div > button:first-child { flex: 1; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 22px; align-items: center; padding: 16px 0; }
+.path-lessons strong { font-size: clamp(21px, 2vw, 32px); letter-spacing: -.04em; font-weight: 500; line-height: 1.2; }
+.path-lessons span { font: 14px/1.5 var(--font-sans); color: var(--gallery-stone-ink); }
+.path-lessons b { grid-column: 2; grid-row: 1 / 4; }
+.path-lessons button:hover strong, .save-lesson[aria-pressed=true], .guide-history button:hover { color: var(--crimson); }
+.save-lesson { display: grid; place-items: center; width: 42px; height: 42px; }
+.guide-history h2 { font-size: 24px; }
+.guide-history h3 { font-size: 18px; margin: 20px 0 8px; }
+.guide-history > div { border-bottom: 1px solid var(--gallery-rule); padding: 8px 0; font-size: 14px; }
+.guide-history button { text-align: left; }
+.guide-history > button { margin-top: 20px; font-size: 14px; }
+@media(max-width: 820px) {
+  .paths-body { display: block; }
+  .path-index { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px 12px; gap: 0 12px; }
+  .path-index button { font-size: 14px; gap: 4px; }
+  .path-index small { font-size: 9px; letter-spacing: 0; }
+  .path-index small:first-child { display: none; }
+  .path-lessons > div { align-items: flex-start; gap: 4px; }
+  .path-lessons > div > button:first-child { grid-template-columns: 1fr; }
+  .path-lessons b { grid-column: 1; grid-row: auto; margin-top: 6px; }
+  .path-lessons .save-lesson { margin-top: 10px; }
+}
+@media(max-width: 360px) {
+  .path-index { grid-template-columns: 1fr; }
+}

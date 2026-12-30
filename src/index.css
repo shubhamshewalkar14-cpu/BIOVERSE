@@ -1,0 +1,191 @@
+@import "tailwindcss" source("./");
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+:root {
+  /* Environment A — The Gallery */
+  --gallery-bg: #f2efe8;
+  --gallery-surface: #e6dfd2;
+  --gallery-ink: #101010;
+  --gallery-stone: #a8a39a;
+  --gallery-stone-ink: #5e5951;
+  --gallery-rule: rgba(16, 16, 16, 0.14);
+  --gallery-rule-strong: rgba(16, 16, 16, 0.32);
+
+  /* Environment B — The Living Body */
+  --body-bg: #080909;
+  --body-surface: #171919;
+  --body-surface-elevated: rgba(23, 25, 25, 0.88);
+  --body-ink: #e8e5de;
+  --body-muted: #9a968e;
+  --body-rule: rgba(232, 229, 222, 0.14);
+  --body-rule-strong: rgba(232, 229, 222, 0.34);
+
+  /* Shared Signature Accent */
+  --crimson: #b83232;
+  --crimson-soft: rgba(184, 50, 50, 0.14);
+  --vein: #4f6b8a;
+
+  /* Typography */
+  --font-display: 'Space Grotesk Variable', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--gallery-bg);
+    color: var(--gallery-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--gallery-bg);
+    color: var(--gallery-ink);
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    box-shadow: 0 0 0 3px #8888;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--crimson);
+    color: #f2efe8;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-sci {
+  font-family: var(--font-mono);
+}
+
+/* Museum Hairlines */
+.rule-light {
+  border-color: var(--gallery-rule);
+}
+
+.rule-dark {
+  border-color: var(--body-rule);
+}
+
+/* Subtle paper grain for Gallery environment */
+.gallery-grain {
+  background-image: radial-gradient(rgba(16, 16, 16, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Custom Range Input — Scientific Caliper */
+input[type='range'].bio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: rgba(232, 229, 222, 0.28);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].bio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  background: var(--body-ink);
+  border: 1px solid var(--body-bg);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].bio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background: var(--crimson);
+}
+
+input[type='range'].bio-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: var(--body-ink);
+  border: 1px solid var(--body-bg);
+  cursor: pointer;
+}
+
+/* Vertical editorial text */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 16, 16, 0.18);
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(232, 229, 222, 0.2);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars on horizontal exhibition rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

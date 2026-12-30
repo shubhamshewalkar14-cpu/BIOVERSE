@@ -1,0 +1,205 @@
+.tutor {
+  scroll-margin-top: 78px;
+  --edge: #344146;
+  --copper: #ffb592;
+  background: #10191c;
+  color: #eeeae0;
+  font: 14px/1.5 var(--font-sans);
+  padding: 16px;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+.tutor * {
+  box-sizing: border-box;
+}
+.tutor .bg-eyebrow,
+.tutor small {
+  font: 10px/1.6 var(--font-mono);
+  color: #b3bec0;
+  display: block;
+  margin-top: 8px;
+}
+.tutor .bg-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  color: #94d9cc;
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tutor h3 {
+  font: 500 25px/1.12 var(--font-display);
+  margin: 10px 0 4px;
+  letter-spacing: -0.04em;
+  color: #fff2de;
+}
+.tutor .bg-context {
+  color: #bbc7c7;
+  font: 13px/1.4 var(--font-display);
+}
+.tutor button,
+.tutor summary,
+.tutor a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  font: 500 13px/1.32 var(--font-display);
+  text-align: left;
+  padding: 7px 6px;
+  min-height: 34px;
+  gap: 5px;
+  border: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f5d6c2;
+}
+.tutor summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  color: #f7f4e9;
+  font-size: 14px;
+}
+.tutor button:hover,
+.tutor summary:hover,
+.tutor a:hover {
+  color: #a1e5d5;
+  text-decoration: underline;
+}
+.tutor button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.tutor .bg-depth {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--edge);
+  margin: 14px 0 8px;
+}
+.tutor .bg-depth button {
+  justify-content: center;
+  text-transform: capitalize;
+  padding: 5px 0;
+  font: 11px var(--font-display);
+  color: #d2dada;
+}
+.tutor .bg-pair {
+  white-space: pre-line;
+  margin: 8px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.tutor .bg-pair summary {
+  flex-wrap: wrap;
+}
+.exam-sheet .tutor button[aria-pressed='true'],
+.tutor button[aria-pressed='true'],
+.tutor .bg-confirm button:first-of-type {
+  background: #edebe0;
+  color: #152124;
+}
+.tutor .bg-questions,
+.tutor .bg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tutor .bg-questions button,
+.tutor .bg-row button {
+  border: 1px solid var(--edge);
+  font-size: 12px;
+  min-height: 32px;
+}
+.exam-sheet .tutor form,
+.tutor form {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  background: #0a1113;
+  border: 1px solid #526369;
+  margin: 10px 0;
+}
+.tutor form button {
+  color: var(--copper);
+  justify-content: center;
+  width: 38px;
+}
+.tutor input:is([type='text'], [type='search']) {
+  background: #0a1113;
+  color: white;
+  font: 14px var(--font-sans);
+  width: 100%;
+  min-width: 0;
+  padding: 10px 8px;
+  border: none;
+  height: 40px;
+  margin: 0;
+}
+.tutor input[type='search'] {
+  margin: 6px 0;
+}
+.tutor .bg-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffd9c1;
+  font: 12px var(--font-sans);
+  text-transform: none;
+  margin: 10px 0;
+}
+.tutor .bg-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.tutor .bg-answer,
+.tutor .bg-confirm {
+  background: #182528;
+  border-left: 2px solid #8fd6c9;
+  white-space: pre-line;
+  padding: 12px;
+  margin: 12px 0;
+  font: 14px/1.55 var(--font-sans);
+}
+.tutor strong {
+  display: block;
+  font: 500 18px var(--font-display);
+  color: #ffccae;
+  margin-bottom: 6px;
+}
+.tutor .bg-confirm {
+  border-left-color: var(--copper);
+}
+.tutor .bg-confirm button {
+  margin: 9px 5px 0 0;
+}
+.tutor details {
+  border-top: 1px solid var(--edge);
+  padding-bottom: 2px;
+}
+.tutor details[open] {
+  padding-bottom: 10px;
+}
+.tutor details[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.tutor :focus-visible,
+.restore-guide:focus-visible {
+  outline: 2px solid #98e8dc;
+  outline-offset: 1px;
+}
+@media (max-width: 640px) {
+  .tutor {
+    padding: 12px;
+  }
+  .tutor input:is([type='text'], [type='search']) {
+    font-size: 16px;
+  }
+  .tutor button {
+    min-height: 38px;
+  }
+}

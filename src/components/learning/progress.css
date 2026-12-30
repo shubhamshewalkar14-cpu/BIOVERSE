@@ -1,0 +1,313 @@
+.study {
+  --rule: #cfc9bc;
+  --teal: #165c52;
+  --red: #922f28;
+  color: #16201f;
+  font: 15px/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.study section {
+  min-width: 0;
+  margin-bottom: 40px;
+}
+.study small {
+  display: block;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: #685f54;
+}
+.study h2,
+.study h3 {
+  font: 500 clamp(26px, 2.5vw, 38px) / 1.12 var(--font-display);
+  letter-spacing: -0.045em;
+  margin: 8px 0 12px;
+}
+.study h3,
+.study .guide-history h2 {
+  font-size: 21px;
+  margin-top: 24px;
+}
+.study b,
+.study strong {
+  font-weight: 550;
+}
+.study p {
+  color: #544e45;
+  max-width: 66ch;
+  margin: 8px 0 16px;
+  font-size: 14px;
+}
+.study button,
+.study summary {
+  cursor: pointer;
+  min-height: 40px;
+  text-align: left;
+  padding: 9px 0;
+}
+.study button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  font-weight: 550;
+  line-height: 1.3;
+}
+.study button:hover,
+.study summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.study button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.study :focus-visible,
+.phase-check :focus-visible {
+  outline: 3px solid #ca6241;
+  outline-offset: 2px;
+}
+.study .line,
+.study form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+.study form {
+  align-items: flex-end;
+  margin: 14px 0;
+}
+.study input,
+.study select {
+  display: block;
+  color: #142927;
+  background: #f6f3ec;
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid #908f81;
+  padding: 9px 7px;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.study label {
+  font-size: 13px;
+  max-width: 100%;
+  flex: 1 1 130px;
+}
+.study progress {
+  appearance: none;
+  border: 0;
+  display: block;
+  width: 100%;
+  height: 6px;
+  background: #dcd7cc;
+  color: var(--teal);
+  accent-color: var(--teal);
+}
+.study progress::-webkit-progress-bar {
+  background: transparent;
+}
+.study progress::-webkit-progress-value {
+  background: currentColor;
+}
+.study progress::-moz-progress-bar {
+  background: currentColor;
+}
+.study .slate,
+.study .columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 82px);
+}
+.study .slate {
+  background: #122824;
+  color: #fff8e9;
+  padding: clamp(22px, 3.3vw, 50px);
+  align-items: center;
+}
+.study .slate h2 {
+  font-size: clamp(34px, 4vw, 64px);
+  letter-spacing: -0.06em;
+}
+.study .slate p {
+  color: #d7ded8;
+  font-size: 16px;
+  max-width: 50ch;
+}
+.study .slate small,
+.study .slate summary {
+  color: #b1d4c5;
+}
+.study .slate button,
+.study .solid {
+  background: #eae4d6;
+  color: #122824;
+  padding: 12px 16px;
+}
+.study .slate progress {
+  background: #3b514b;
+  color: #a5d9bf;
+  margin: 9px 0 20px;
+}
+.study .slate b {
+  font-variant-numeric: tabular-nums;
+  color: #ffca9f;
+}
+.study .plan {
+  border: none;
+}
+.study .plan summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.study .plan form {
+  gap: 12px;
+}
+.study details,
+.study .rev,
+.study > section:last-child {
+  border-top: 1px solid var(--rule);
+  padding: 5px 0;
+}
+.study summary {
+  font-size: 14px;
+}
+.study .area {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  padding: 13px 0;
+}
+.study .area b {
+  font-size: 17px;
+}
+.study .area span:last-child {
+  text-align: right;
+}
+.study .area small,
+.study .rev small {
+  font-size: 10px;
+  letter-spacing: 0.045em;
+}
+.study .rev {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 0;
+}
+.study .rev button {
+  border: 1px solid #a4aaa1;
+  padding: 8px 12px;
+}
+.study .recall {
+  background: #f2efe8;
+  color: #122824;
+  padding: 26px;
+  margin: auto;
+  width: min(530px, 92vw);
+  border: 0;
+  border-top: 4px solid var(--teal);
+}
+.study .recall::backdrop {
+  /* The underlying queue and recommendations contain the answer. */
+  background: #122824;
+}
+.study .recall form {
+  gap: 12px;
+}
+.study .recall .solid {
+  background: var(--teal);
+  color: white;
+}
+.study .week,
+.study .trend {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-x: auto;
+}
+.study .week > div,
+.study .trend > div {
+  flex: 1;
+  min-width: 48px;
+}
+.study .week progress {
+  margin: 8px 0;
+}
+.study .week span {
+  display: block;
+  color: #63594d;
+}
+.study .trend > div > div {
+  height: 68px;
+  display: flex;
+  align-items: flex-end;
+  background: #e3ded2;
+}
+.study .trend i {
+  width: 100%;
+  background: var(--teal);
+}
+.study .week small,
+.study .trend small {
+  font-size: 10px;
+}
+.study .guide-history {
+  margin: 18px 0;
+}
+.study > section:last-child {
+  padding: 18px 0;
+}
+.study input[type='file'] {
+  padding: 4px;
+  font-size: 13px;
+}
+.study input::file-selector-button {
+  cursor: pointer;
+  padding: 6px;
+  background: #ddd6c8;
+}
+.study > section:last-child button:last-child {
+  color: var(--red);
+}
+@media (max-width: 850px) {
+  .study .slate,
+  .study .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .study .slate {
+    gap: 24px;
+  }
+  .study .area {
+    grid-template-columns: 1.5fr 0.6fr 1fr;
+    gap: 6px;
+  }
+  .study .area b {
+    font-size: 15px;
+  }
+  .study .week > div {
+    min-width: 0;
+  }
+  .study .week small {
+    font-size: 9px;
+  }
+  .study .week {
+    font-size: 11px;
+  }
+  .study .columns > div {
+    min-width: 0;
+  }
+  .study .columns > div:nth-child(2) {
+    grid-row: 1;
+  }
+}
