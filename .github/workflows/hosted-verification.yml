@@ -1,0 +1,146 @@
+name: Protected hosted verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bioverse-protected-hosted-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'shubhamshewalkar14-cpu/BIOVERSE'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE_URL: https://bioverse-41-staging-pt82w5y19-shubham-projects7.vercel.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: f21164852c8f3780c55521d00f1e8a67d91404f6
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify protected staging without retries
+        env:
+          STAGING_CREDENTIAL: ${{ secrets.BIOVERSE_STAGING_VERIFICATION }}
+        shell: bash
+        run: |
+          mkdir -p .work/hosted
+          cat > .work/run-hosted.mjs <<'EOF'
+          import assert from 'node:assert/strict';
+          import { readdir, readFile, writeFile } from 'node:fs/promises';
+          import { spawn } from 'node:child_process';
+          import { request } from 'playwright';
+
+          const origin = new URL(process.env.BASE_URL).origin;
+          const credential = process.env.STAGING_CREDENTIAL;
+          assert(credential, 'Staging credential not configured');
+          const client = await request.newContext();
+          let state;
+          try {
+            await client.get(origin + '/', {
+              maxRedirects: 0,
+              headers: { 'x-vercel-protection-bypass': credential, 'x-vercel-set-bypass-cookie': 'true' },
+            });
+            const { cookies } = await client.storageState();
+            const scoped = cookies.filter(c => c.secure && c.domain === new URL(origin).hostname);
+            assert(scoped.length, 'Staging did not issue a secure session');
+            // Mask derived credentials too; no storage-state file is written.
+            for (const cookie of scoped) console.log(`::add-mask::${cookie.value}`);
+            const started = performance.now();
+            const verified = await client.get(origin + '/', { maxRedirects: 0 });
+            assert.equal(verified.status(), 200, 'Authenticated staging response');
+            assert.match(verified.headers()['x-robots-tag'] ?? '', /\bnoindex\b/i);
+            await verified.body();
+            console.log(`Authenticated HTML: ${Math.round(performance.now() - started)} ms including body`);
+            state = JSON.stringify({ cookies: scoped, origins: [] });
+          } finally {
+            await client.dispose();
+          }
+
+          const files = (await readdir('tests/e2e')).filter(name => name.endsWith('.spec.ts'));
+          for (const file of files) {
+            const original = await readFile(`tests/e2e/${file}`, 'utf8');
+            // Instrumentation only: retain the original test bodies and assertions.
+            const instrumented = original.replace(/from ['"]@playwright\/test['"];/, "from '../hosted-fixture';");
+            assert.notEqual(instrumented, original, `Could not attach telemetry: ${file}`);
+            await writeFile(`.work/hosted/${file}`, instrumented);
+          }
+          const env = { ...process.env, STAGING_STATE: state };
+          delete env.STAGING_CREDENTIAL;
+          const child = spawn(process.execPath, ['node_modules/@playwright/test/cli.js', 'test',
+            '--config', '.work/hosted.config.ts', '--retries=0'], { env, stdio: 'inherit' });
+          process.exitCode = await new Promise((resolve, reject) => {
+            child.once('error', reject);
+            child.once('exit', code => resolve(code ?? 1));
+          });
+          EOF
+          cat > .work/hosted.config.ts <<'EOF'
+          import config from '../playwright.config';
+          export default {
+            ...config,
+            testDir: './hosted',
+            use: {
+              ...config.use,
+              storageState: JSON.parse(process.env.STAGING_STATE!),
+              trace: 'off', screenshot: 'off', video: 'off',
+            },
+          };
+          EOF
+          cat > .work/hosted-fixture.ts <<'EOF'
+          import { test as base, type Page, type Request } from '@playwright/test';
+          export * from '@playwright/test';
+          export const test = base.extend<{ networkTelemetry: void }>({
+            networkTelemetry: [async ({ browser, context }, use, info) => {
+              const pending = new Map<Request, number>();
+              const events: object[] = [];
+              const durations: number[] = [];
+              const origin = new URL(process.env.BASE_URL!).origin;
+              const path = (request: Request) => {
+                const url = new URL(request.url());
+                return url.origin === origin ? url.pathname : '[external]';
+              };
+              const attach = (page: Page) => {
+                page.on('request', req => pending.set(req, Date.now()));
+                page.on('requestfailed', req => {
+                  events.push({ path: path(req), error: req.failure()?.errorText.match(/^net::ERR_[A-Z_]+$/)?.[0] ?? 'request failed' });
+                  pending.delete(req);
+                });
+                page.on('response', res => {
+                  if (res.status() >= 400 || (res.status() >= 300 && res.status() < 304)) {
+                    events.push({ path: path(res.request()), status: res.status() });
+                  }
+                });
+                page.on('requestfinished', req => {
+                  const start = pending.get(req);
+                  pending.delete(req);
+                  if (start !== undefined && path(req).endsWith('.glb')) durations.push(Date.now() - start);
+                });
+                page.on('pageerror', () => events.push({ error: 'uncaught browser exception' }));
+                page.on('console', msg => {
+                  if (msg.type() === 'error') events.push({ console: msg.text().match(/net::ERR_[A-Z_]+/)?.[0] ?? 'browser console error' });
+                });
+              };
+              context.on('page', attach);
+              const newPage = browser.newPage.bind(browser);
+              browser.newPage = async options => {
+                const page = await newPage(options);
+                attach(page);
+                return page;
+              };
+              try {
+                await use();
+              } finally {
+                context.off('page', attach);
+                browser.newPage = newPage;
+                console.log(JSON.stringify({ test: info.title, status: info.status, durationMs: info.duration,
+                  models: durations.length, modelMs: durations,
+                  events, pending: [...pending].map(([req, start]) => ({ path: path(req), ms: Date.now() - start })) }));
+              }
+            }, { auto: true }],
+          });
+          EOF
+          node .work/run-hosted.mjs
