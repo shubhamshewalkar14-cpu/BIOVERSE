@@ -41,14 +41,23 @@ test('touch and keyboard users can open, traverse and dismiss Atlas dialogs', as
     await page.goto('/#atlas');
     const search = page.getByRole('button', { name: 'Search anatomical structures' });
     await search.tap();
-    const input = page.getByRole('textbox', { name: 'Structure name' });
+    const modal = page.getByRole('dialog', { name: 'Structure search' });
+    const input = modal.getByRole('textbox', { name: 'Structure name' });
     await expect(input).toBeFocused();
-    await input.press('Shift+Tab');
-    const modal = page.getByRole('dialog');
-    await expect(modal.locator(':focus-visible')).toHaveCount(1);
+    await page.keyboard.press('Shift+Tab');
+    const results = modal.getByLabel('Anatomical results');
+    await expect(results.getByRole('button').and(page.locator(':focus-visible'))).toHaveCount(1);
+
+    // Focusing a virtualized row can scroll and mount new tab stops. Use the
+    // empty-result state to check an exact wrap in both directions.
+    await input.fill('no such anatomical structure 404');
+    await expect(results).toHaveCount(0);
+    const filter = modal.getByRole('combobox', { name: 'Filter by system' });
+    await page.keyboard.press('Shift+Tab');
+    await expect(filter).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(input).toBeFocused();
-    await input.press('Escape');
+    await page.keyboard.press('Escape');
     await expect(search).toBeFocused();
     const credits = page.getByRole('button', { name: 'Model attribution and license' });
     await credits.press('Enter');
