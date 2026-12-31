@@ -1,6 +1,12 @@
 name: Protected hosted verification
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Site to verify
+        type: choice
+        options: [staging, production]
+        default: staging
 permissions:
   contents: read
 concurrency:
@@ -12,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      BASE_URL: https://bioverse-41-staging-pt82w5y19-shubham-projects7.vercel.app
+      BASE_URL: ${{ inputs.target == 'production' && 'https://bioverse-41.vercel.app' || 'https://bioverse-41-staging-pt82w5y19-shubham-projects7.vercel.app' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,9 +29,52 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Verify protected staging without retries
+      - name: Verify anonymous production delivery
+        if: inputs.target == 'production'
+        shell: bash
+        run: |
+          mkdir -p .work
+          cat > .work/production-preflight.mjs <<'EOF'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+
+          const origin = 'https://bioverse-41.vercel.app';
+          assert.equal(process.env.BASE_URL, origin);
+          const nativeFetch = globalThis.fetch;
+          globalThis.fetch = async (input, options) => {
+            const url = new URL(input);
+            assert.equal(url.origin, origin);
+            const response = await nativeFetch(url, { ...options, redirect: 'manual' });
+            const mitigation = response.headers.get('x-vercel-mitigated');
+            if (mitigation === 'challenge') {
+              const edge = response.headers.get('x-vercel-id')?.split('::')[0];
+              throw new Error(`Vercel security challenge: ${url.pathname} HTTP ${response.status}; edge=${edge}; retry-after=${response.headers.get('retry-after')}`);
+            }
+            assert(![301, 302, 303, 307, 308].includes(response.status), `Unexpected redirect: ${url.pathname}`);
+            return response;
+          };
+          const root = await fetch(origin, { signal: AbortSignal.timeout(15000) });
+          assert.equal(root.status, 200, 'Anonymous public root');
+          assert.match(root.headers.get('x-robots-tag') ?? '', /\bnoindex\b/i);
+          assert.match(await root.text(), /Shubham Sanjay Shewalkar/);
+          for (const path of ['/.env', '/.env.local', '/.git/HEAD', '/.git/config', '/.vercel/project.json',
+            '/backend/requirements.txt', '/backend/app/main.py', '/src/App.tsx', '/tests/e2e/release.spec.ts',
+            '/scripts/approval.mjs', '/staging-assets.json', '/models/z-body.glb', '/models/hra-brain-male.glb',
+            '/public/models/bp-male.glb']) {
+            const response = await fetch(origin + path, { signal: AbortSignal.timeout(15000) });
+            assert([403, 404].includes(response.status), `Non-public path ${path}: HTTP ${response.status}`);
+            await response.arrayBuffer();
+          }
+          console.log('Anonymous HTML, creator attribution, noindex, and private-path restrictions passed.');
+          const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+          assert.equal(vercel.git.deploymentEnabled, false);
+          await import('../scripts/check-static.mjs');
+          EOF
+          node .work/production-preflight.mjs
+      - name: Verify hosted functionality without retries
         env:
-          STAGING_CREDENTIAL: ${{ secrets.BIOVERSE_STAGING_VERIFICATION }}
+          STAGING_CREDENTIAL: ${{ inputs.target == 'staging' && secrets.BIOVERSE_STAGING_VERIFICATION || '' }}
+          VERIFY_TARGET: ${{ inputs.target }}
         shell: bash
         run: |
           mkdir -p .work/hosted
@@ -37,26 +86,32 @@ jobs:
 
           const origin = new URL(process.env.BASE_URL).origin;
           const credential = process.env.STAGING_CREDENTIAL;
-          assert(credential, 'Staging credential not configured');
           const client = await request.newContext();
-          let state;
+          let state = JSON.stringify({ cookies: [], origins: [] });
           try {
-            await client.get(origin + '/', {
-              maxRedirects: 0,
-              headers: { 'x-vercel-protection-bypass': credential, 'x-vercel-set-bypass-cookie': 'true' },
-            });
-            const { cookies } = await client.storageState();
-            const scoped = cookies.filter(c => c.secure && c.domain === new URL(origin).hostname);
-            assert(scoped.length, 'Staging did not issue a secure session');
-            // Mask derived credentials too; no storage-state file is written.
-            for (const cookie of scoped) console.log(`::add-mask::${cookie.value}`);
+            if (process.env.VERIFY_TARGET === 'staging') {
+              assert(credential, 'Staging credential not configured');
+              await client.get(origin + '/', {
+                maxRedirects: 0,
+                headers: { 'x-vercel-protection-bypass': credential, 'x-vercel-set-bypass-cookie': 'true' },
+              });
+              const { cookies } = await client.storageState();
+              const scoped = cookies.filter(c => c.secure && c.domain === new URL(origin).hostname);
+              assert(scoped.length, 'Staging did not issue a secure session');
+              // Mask derived credentials too; no storage-state file is written.
+              for (const cookie of scoped) console.log(`::add-mask::${cookie.value}`);
+              state = JSON.stringify({ cookies: scoped, origins: [] });
+            } else {
+              assert.equal(origin, 'https://bioverse-41.vercel.app');
+              assert(!credential, 'Production must not receive authentication credentials');
+            }
             const started = performance.now();
             const verified = await client.get(origin + '/', { maxRedirects: 0 });
-            assert.equal(verified.status(), 200, 'Authenticated staging response');
+            assert.notEqual(verified.headers()['x-vercel-mitigated'], 'challenge', `Vercel challenge on page load: HTTP ${verified.status()}`);
+            assert.equal(verified.status(), 200, 'Hosted root response');
             assert.match(verified.headers()['x-robots-tag'] ?? '', /\bnoindex\b/i);
             await verified.body();
-            console.log(`Authenticated HTML: ${Math.round(performance.now() - started)} ms including body`);
-            state = JSON.stringify({ cookies: scoped, origins: [] });
+            console.log(`Hosted HTML: ${Math.round(performance.now() - started)} ms including body`);
           } finally {
             await client.dispose();
           }
@@ -110,6 +165,15 @@ jobs:
                   pending.delete(req);
                 });
                 page.on('response', res => {
+                  if (res.headers()['x-vercel-mitigated'] === 'challenge') {
+                    const evidence = { path: path(res.request()), status: res.status(), mitigation: 'challenge',
+                      edge: res.headers()['x-vercel-id']?.split('::')[0], retryAfter: res.headers()['retry-after'] };
+                    events.push(evidence);
+                    if (process.env.VERIFY_TARGET === 'production') {
+                      console.error(JSON.stringify(evidence));
+                      process.exit(1);
+                    }
+                  }
                   if (res.status() >= 400 || (res.status() >= 300 && res.status() < 304)) {
                     events.push({ path: path(res.request()), status: res.status() });
                   }
