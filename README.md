@@ -2,7 +2,15 @@
 
 **Designed & Developed by Shubham Sanjay Shewalkar**
 
-Local-first educational anatomy and physiology. This is the separate public source edition. Cloud deployment is not part of this release. Visualization and self-study only: no diagnostic, therapeutic or clinical use. The illustrative simulations and assessments are not validated medical instruments.
+**[Open BIOVERSE 4.1](https://bioverse-41.vercel.app/)** · [Anatomy Atlas](https://bioverse-41.vercel.app/#atlas) · [Simulation Lab](https://bioverse-41.vercel.app/#lab) · [Guided learning](https://bioverse-41.vercel.app/#learn)
+
+Local-first educational anatomy and physiology. This public source edition runs as a static site on Vercel Hobby, without an account or a hosted backend. Visualization and self-study only: no diagnostic, therapeutic or clinical use. The illustrative simulations and assessments are not validated medical instruments.
+
+## Screenshots
+
+![Desktop cardiovascular simulation with 3D circulation, cardiac phase controls, and an ECG timeline](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/download/v4.1.0/cardiovascular-lab.jpg)
+
+[View the mobile learning progress screenshot](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/download/v4.1.0/learning-progress-mobile.jpg). These screenshots were captured from the public 4.1 build using example local state.
 
 ## Explore
 
@@ -17,7 +25,7 @@ Local-first educational anatomy and physiology. This is the separate public sour
 
 `src/components/` contains the gallery, Atlas, laboratory, guidance and study views. React and Zustand manage views and browser-local learning state. Three.js and React Three Fiber load the audited GLBs from the same origin, independently by anatomical layer. The production Vite build ships hashed JavaScript and a separately verified inventory of anatomical files and notices. The optional FastAPI service is outside the static build; it is not needed for the curated BioGuide, lessons, examinations or local learning.
 
-See [production readiness](PRODUCTION_READINESS.md), [deployment and rollback](DEPLOYMENT_GUIDE.md) and [test evidence](RELEASE.md).
+See [production readiness](PRODUCTION_READINESS.md), [deployment and rollback](DEPLOYMENT_GUIDE.md), and [test evidence](RELEASE.md) for the local release preflight. For hosted verification, see the [first production run](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/actions/runs/52975052890) and [second production run](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/actions/runs/52975867438). Both passed all 30 browser tests against the deployed release. [Stable release v4.1.0](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/tag/v4.1.0) pins the verified application revision. The site's [anatomical credits](https://bioverse-41.vercel.app/anatomy-credits.txt) accompany its published models.
 
 ## Run locally
 
@@ -46,7 +54,7 @@ python scripts/check-history.py
 python scripts/scan-secrets.py
 ~~~
 
-Use a full Git clone for the history checks. Install Gitleaks separately and place it on PATH or set GITLEAKS_BINARY. The scanner reports status, not secrets. The local build checks the exact approved input tree and generated output. The publication gate is separate and intentionally closed. See [release notes](RELEASE.md).
+Use a full Git clone for the history checks. Install Gitleaks separately and place it on PATH or set GITLEAKS_BINARY. The scanner reports status, not secrets. The local build checks the exact approved input tree and generated output. The deployment command has a separate owner approval gate; a successful local build does not authorize another deployment. See [release notes](RELEASE.md).
 
 Optional Python backend: use an isolated environment with Python 3.11–3.14 (local verification: 3.14.11). Example PowerShell:
 
