@@ -8,9 +8,9 @@ Local-first educational anatomy and physiology. This public source edition runs 
 
 ## Screenshots
 
-![Desktop cardiovascular simulation with 3D circulation, cardiac phase controls, and an ECG timeline](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/download/v4.1.0/cardiovascular-lab.jpg)
+[Desktop: cardiovascular simulation with cardiac phase controls and an ECG timeline](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/download/v4.1.0/cardiovascular-lab.jpg)
 
-[View the mobile learning progress screenshot](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/download/v4.1.0/learning-progress-mobile.jpg). These screenshots were captured from the public 4.1 build using example local state.
+[Mobile: study planner and learning progress](https://github.com/shubhamshewalkar14-cpu/BIOVERSE/releases/download/v4.1.0/learning-progress-mobile.jpg). These screenshots were captured from the public 4.1 build using example local state.
 
 ## Explore
 
