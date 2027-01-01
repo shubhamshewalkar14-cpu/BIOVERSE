@@ -22,7 +22,10 @@ test('creator credit, bare URL back navigation and forward history', async ({ pa
   await page.goto('/');
   await expect(page.locator('meta[name=author]')).toHaveAttribute('content', 'Shubham Sanjay Shewalkar');
   await expect(page.getByText('Designed & Developed by Shubham Sanjay Shewalkar')).toBeAttached();
-  await page.getByRole('button', { name: 'Learn', exact: true }).click();
+  const nav = page.getByRole('navigation', { name: 'Exhibition modules' });
+  const hrefs = await nav.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  expect(hrefs).toEqual(['#lab', '#beyond', '#journeys', '#organs/heart', '#disease', '#learn', '#exam']);
+  await nav.getByRole('link', { name: 'Learn', exact: true }).click();
   await expect(page.locator('.paths')).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'About BIOVERSE' })).toBeAttached();

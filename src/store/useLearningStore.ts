@@ -57,6 +57,7 @@ function load() {
 }
 interface LearningStore extends PersistedLearningState {
   notice: string;
+  toggleBookmark: (key: string) => void;
   importProgress: (raw: string) => void;
   recordReview: (r: Review) => void;
   checkConcept: (id: string, correct: boolean) => void;
@@ -74,6 +75,9 @@ interface LearningStore extends PersistedLearningState {
 
 export const useLearningStore = create<LearningStore>((set) => ({
   ...load(),
+  toggleBookmark: (key) => set(({ bookmarks }) => ({
+    bookmarks: bookmarks.includes(key) ? bookmarks.filter(k => k !== key) : [...bookmarks, key],
+  })),
   importProgress: (raw) => {
     const data = decode(raw);
     localStorage.setItem(storageKey, encode(data));

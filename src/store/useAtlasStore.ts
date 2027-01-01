@@ -1,4 +1,3 @@
-import {useLearningStore} from './useLearningStore';
 import { create } from 'zustand';
 import type { AnatomySex, LayerKey } from '../data/anatomyData';
 import type { GraphicsQuality, RenderMode } from '../three/assetRegistry';
@@ -72,7 +71,6 @@ interface AtlasState {
   infoOpen: boolean;
   dissectOpen: boolean;
   attributionOpen: boolean;
-  bookmarks: string[];
   historyPast: DissectionSnapshot[];
   historyFuture: DissectionSnapshot[];
 
@@ -107,7 +105,6 @@ interface AtlasState {
   resetView: () => void;
   undo: () => void;
   redo: () => void;
-  toggleBookmark: (key: string) => void;
   setSearchOpen: (open: boolean) => void;
   setIndexOpen: (open: boolean) => void;
   setInfoOpen: (open: boolean) => void;
@@ -165,7 +162,6 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   infoOpen: false,
   dissectOpen: false,
   attributionOpen: false,
-  bookmarks: useLearningStore.getState().bookmarks,
   historyPast: [],
   historyFuture: [],
 
@@ -418,18 +414,9 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       };
     }),
 
-  toggleBookmark: (key) => useLearningStore.setState(({bookmarks}) => ({
-    bookmarks: bookmarks.includes(key) ? bookmarks.filter(k=>k!==key) : [...bookmarks,key],
-  })),
-
   setSearchOpen: (searchOpen) => set({ searchOpen }),
   setIndexOpen: (indexOpen) => set({ indexOpen }),
   setInfoOpen: (infoOpen) => set({ infoOpen }),
   setDissectOpen: (dissectOpen) => set({ dissectOpen }),
   setAttributionOpen: (attributionOpen) => set({ attributionOpen }),
 }));
-
-// The Atlas keeps its existing selector; only the learning profile persists bookmarks.
-useLearningStore.subscribe((next,prev)=>{
- if(next.bookmarks!==prev.bookmarks)useAtlasStore.setState({bookmarks:next.bookmarks});
-});

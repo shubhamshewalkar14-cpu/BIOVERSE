@@ -1,4 +1,5 @@
 import { StructureResults } from './StructureResults';
+import { useLearningStore } from '../store/useLearningStore';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -101,7 +102,7 @@ export const AtlasWorkspace: React.FC<AtlasWorkspaceProps> = ({
   const infoOpen = useAtlasStore((s) => s.infoOpen);
   const dissectOpen = useAtlasStore((s) => s.dissectOpen);
   const attributionOpen = useAtlasStore((s) => s.attributionOpen);
-  const bookmarks = useAtlasStore((s) => s.bookmarks);
+  const bookmarks = useLearningStore((s) => s.bookmarks);
   const historyPast = useAtlasStore((s) => s.historyPast);
   const historyFuture = useAtlasStore((s) => s.historyFuture);
 
@@ -128,7 +129,7 @@ export const AtlasWorkspace: React.FC<AtlasWorkspaceProps> = ({
   const resetView = useAtlasStore((s) => s.resetView);
   const undo = useAtlasStore((s) => s.undo);
   const redo = useAtlasStore((s) => s.redo);
-  const toggleBookmark = useAtlasStore((s) => s.toggleBookmark);
+  const toggleBookmark = useLearningStore((s) => s.toggleBookmark);
   const setSearchOpen = useAtlasStore((s) => s.setSearchOpen);
   const setIndexOpen = useAtlasStore((s) => s.setIndexOpen);
   const setInfoOpen = useAtlasStore((s) => s.setInfoOpen);

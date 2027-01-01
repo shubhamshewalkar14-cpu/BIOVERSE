@@ -1,12 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play, ArrowRight } from 'lucide-react';
-import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { BioVerseMark } from './BioVerseMark';
-import { GallerySpecimenCanvas } from './three/GallerySpecimenCanvas';
-import { HeartShowcaseCanvas } from './three/HeartShowcaseCanvas';
 import {
   ATLAS_SYSTEMS,
   ATTRIBUTION,
@@ -15,14 +9,8 @@ import {
 import { useAtlasStore } from '../store/useAtlasStore';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-gsap.registerPlugin(ScrollTrigger);
-
-interface LandingExhibitionProps {
-  gltf: GLTF | null;
-  loading: boolean;
-  progress: number;
-  error: string | null;
-}
+const Specimen = lazy(() => import('./three/GalleryVisuals').then(m => ({ default: m.Specimen })));
+const Heart = lazy(() => import('./three/GalleryVisuals').then(m => ({ default: m.Heart })));
 
 const REVEAL_STAGES: {
   id: string;
@@ -142,14 +130,8 @@ const MICROSCOPIC_SCALES = [
   },
 ];
 
-export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
-  gltf,
-  loading,
-  progress,
-  error,
-}) => {
+export function LandingExhibition() {
   const enterAtlas = useAtlasStore((s) => s.enterAtlas);
-  const setRoute = useAtlasStore((s) => s.setRoute);
   const reducedMotion = useReducedMotion();
 
   const exhibitRef = useRef<HTMLDivElement>(null);
@@ -163,6 +145,47 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
   const [scrolledHeader, setScrolledHeader] = useState(false);
   const [heroInView, setHeroInView] = useState(true);
   const [heartInView, setHeartInView] = useState(false);
+  const [heartVisited, setHeartVisited] = useState(false);
+  const [showSpecimen, setShowSpecimen] = useState(false);
+
+  // Let the editorial hero paint before requesting the WebGL/model modules.
+  useEffect(() => {
+    let nextFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      nextFrame = requestAnimationFrame(() => setShowSpecimen(true));
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(nextFrame);
+    };
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    let wasDissecting = false;
+    const syncScene = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const hash = window.location.hash;
+        const dissecting = hash === '#scene-02';
+        if (reducedMotion && (dissecting || wasDissecting)) {
+          setActiveStageIdx(dissecting ? 1 : 0);
+          layerProgressRef.current = dissecting ? REVEAL_STAGES[1].progressValue : 0;
+          setManualStage(dissecting ? layerProgressRef.current : null);
+        }
+        wasDissecting = dissecting;
+        if (/^#scene-\d+$/.test(hash)) {
+          document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+        }
+      });
+    };
+    syncScene();
+    window.addEventListener('hashchange', syncScene);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', syncScene);
+    };
+  }, [reducedMotion]);
 
   // Pause offscreen WebGL canvases to avoid unnecessary GPU work across scrolled scenes
   useEffect(() => {
@@ -172,7 +195,10 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
       (entries) => {
         for (const entry of entries) {
           if (entry.target === heroEl) setHeroInView(entry.isIntersecting);
-          if (entry.target === heartEl) setHeartInView(entry.isIntersecting);
+          if (entry.target === heartEl) {
+            setHeartInView(entry.isIntersecting);
+            if (entry.isIntersecting) setHeartVisited(true);
+          }
         }
       },
       { rootMargin: '120px 0px', threshold: 0.01 }
@@ -195,28 +221,38 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
     const el = exhibitRef.current;
     if (!el || reducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.35,
-        onUpdate: (self) => {
-          setManualStage(null);
-          const p = self.progress;
-          layerProgressRef.current = p;
+    let dispose: (() => void) | undefined;
+    let cancelled = false;
+    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const ctx = gsap.context(() => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.35,
+          onUpdate: (self) => {
+            setManualStage(null);
+            const p = self.progress;
+            layerProgressRef.current = p;
 
-          let idx = 0;
-          if (p >= 0.8) idx = 4;
-          else if (p >= 0.6) idx = 3;
-          else if (p >= 0.4) idx = 2;
-          else if (p >= 0.2) idx = 1;
-          setActiveStageIdx(idx);
-        },
-      });
-    }, el);
+            let idx = 0;
+            if (p >= 0.8) idx = 4;
+            else if (p >= 0.6) idx = 3;
+            else if (p >= 0.4) idx = 2;
+            else if (p >= 0.2) idx = 1;
+            setActiveStageIdx(idx);
+          },
+        });
+      }, el);
+      dispose = () => ctx.revert();
+    });
 
-    return () => ctx.revert();
+    return () => {
+      cancelled = true;
+      dispose?.();
+    };
   }, [reducedMotion]);
 
   const handleStageSelect = (idx: number) => {
@@ -247,32 +283,32 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
             aria-label="Exhibition modules"
             className="hidden lg:flex items-center gap-6 font-mono-sci text-[10px] tracking-[0.15em] uppercase text-[#5E5951]"
           >
-            <button type="button" onClick={() => setRoute('lab')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            <a href="#lab" className="hover:text-[#101010] transition-colors">
               Sim Lab
-            </button>
-            <button type="button" onClick={() => setRoute('beyond')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            </a>
+            <a href="#beyond" className="hover:text-[#101010] transition-colors">
               Scale
-            </button>
-            <button type="button" onClick={() => setRoute('journeys')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            </a>
+            <a href="#journeys" className="hover:text-[#101010] transition-colors">
               Journeys
-            </button>
-            <button type="button" onClick={() => setRoute('organs', 'heart')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            </a>
+            <a href="#organs/heart" className="hover:text-[#101010] transition-colors">
               Organs
-            </button>
-            <button type="button" onClick={() => setRoute('disease')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            </a>
+            <a href="#disease" className="hover:text-[#101010] transition-colors">
               Compare
-            </button>
-            <button type="button" onClick={() => setRoute('learn')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            </a>
+            <a href="#learn" className="hover:text-[#101010] transition-colors">
               Learn
-            </button>
-            <button type="button" onClick={() => setRoute('exam')} className="hover:text-[#101010] transition-colors cursor-pointer">
+            </a>
+            <a href="#exam" className="hover:text-[#101010] transition-colors">
               Practical
-            </button>
+            </a>
           </nav>
 
-          <button type="button" onClick={() => setRoute('exam')} className="lg:hidden font-mono-sci text-[10px] uppercase tracking-wider px-1 py-3 cursor-pointer">
+          <a href="#exam" className="lg:hidden font-mono-sci text-[10px] uppercase tracking-wider px-1 py-3">
             Practical
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => enterAtlas()}
@@ -290,8 +326,13 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
       <div
         ref={exhibitRef}
         id="scene-01"
-        className={`relative w-full gallery-grain ${reducedMotion ? 'min-h-screen' : 'min-h-[340vh]'}`}
+        className={`relative w-full gallery-grain ${reducedMotion ? 'min-h-[120vh]' : 'min-h-[340vh]'}`}
       >
+        <div
+          id="scene-02"
+          className="pointer-events-none absolute"
+          style={{ top: reducedMotion ? '20vh' : 'calc((100% - 100vh) * 0.21)' }}
+        />
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           {/* Subtle architectural registration hairlines */}
           <div className="pointer-events-none absolute inset-x-0 top-16 h-px bg-[#101010]/8" />
@@ -300,42 +341,10 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
 
           {/* Background Specimen 3D Viewport — full visual dominance */}
           <div className="absolute inset-0 top-12 bottom-[42%] md:top-0 md:bottom-0 md:left-[26%] flex items-center justify-center">
-            {loading && !gltf && (
-              <div role="status" className="flex flex-col items-center justify-center text-center px-6">
-                <span className="font-mono-sci text-[10px] tracking-[0.2em] uppercase text-[#5E5951] mb-3">
-                  Preparing Anatomical Specimen
-                </span>
-                <div className="w-48 h-px bg-[#101010]/15 relative overflow-hidden">
-                  <div
-                    className="absolute inset-y-0 left-0 bg-[#B83232] transition-all duration-200"
-                    style={{ width: `${Math.max(4, progress)}%` }}
-                  />
-                </div>
-                <span className="font-mono-sci text-[10px] text-[#5E5951] mt-2 tabular-nums">
-                  {progress}%
-                </span>
-              </div>
-            )}
-
-            {error && (
-              <div role="alert" className="max-w-sm border border-[#B83232]/30 bg-[#E6DFD2] p-6 text-center">
-                <p className="font-mono-sci text-[10px] tracking-[0.18em] uppercase text-[#a52c2c] mb-2">
-                  Specimen Load Error
-                </p>
-                <p className="text-xs text-[#5E5951]">{error}</p>
-              </div>
-            )}
-
-            {gltf && (
-              <div className="h-full w-full max-w-[980px]">
-                <GallerySpecimenCanvas
-                  gltf={gltf}
-                  progressRef={layerProgressRef}
-                  manualStage={manualStage}
-                  reducedMotion={reducedMotion}
-                  active={heroInView}
-                />
-              </div>
+            {showSpecimen && (
+              <Suspense fallback={null}>
+                <Specimen progressRef={layerProgressRef} manualStage={manualStage} reducedMotion={reducedMotion} active={heroInView} />
+              </Suspense>
             )}
           </div>
 
@@ -358,10 +367,7 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-12 items-end md:items-center gap-4 md:gap-6 mt-auto md:my-0">
               <div className="md:col-span-6 lg:col-span-5 pointer-events-auto">
                 {activeStageIdx === 0 && manualStage === null ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  <div
                     className="bg-[#F2EFE8]/94 md:bg-transparent border-t border-[#101010]/14 md:border-t-0 backdrop-blur-[4px] md:backdrop-blur-none p-5 pb-4 md:p-0 -mx-5 md:mx-0"
                   >
                     <p className="font-serif-editorial italic text-base md:text-lg lg:text-xl text-[#a52c2c] mb-2 max-w-[260px] lg:max-w-none">
@@ -394,10 +400,9 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
                         Scroll to dissect
                       </a>
                     </div>
-                  </motion.div>
+                  </div>
                 ) : (
                   <div
-                    id="scene-02"
                     className="relative bg-[#F2EFE8]/85 md:bg-transparent backdrop-blur-[2px] md:backdrop-blur-none border-t border-[#101010]/22 pt-5 pr-4 pb-3 md:pb-2 md:pr-6"
                   >
                     <span
@@ -485,9 +490,6 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Anchor target for direct navigation to Scene 02 when reduced-motion is enabled */}
-      {!reducedMotion && <div id="scene-02-anchor" className="sr-only" />}
 
       {/* =================================================================
           SCENE 03 — The Living Systems (Asymmetric Spatial Exhibition)
@@ -681,18 +683,10 @@ export const LandingExhibition: React.FC<LandingExhibitionProps> = ({
               <div className="pointer-events-none absolute bottom-0 left-0 w-6 h-6 border-b border-l border-[#E8E5DE]/25" />
               <div className="pointer-events-none absolute bottom-0 right-0 w-6 h-6 border-b border-r border-[#E8E5DE]/25" />
 
-              {gltf ? (
-                <HeartShowcaseCanvas
-                  gltf={gltf}
-                  bpm={heartBpm}
-                  playing={heartPlaying}
-                  reducedMotion={reducedMotion}
-                  active={heartInView}
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center font-mono-sci text-[10px] tracking-[0.18em] uppercase text-[#9A968E]">
-                  Awaiting verified cardiac mesh...
-                </div>
+              {heartVisited && (
+                <Suspense fallback={null}>
+                  <Heart bpm={heartBpm} playing={heartPlaying} reducedMotion={reducedMotion} active={heartInView} />
+                </Suspense>
               )}
 
               <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono-sci text-[9.5px] tracking-[0.14em] uppercase text-[#9A968E]">

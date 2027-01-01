@@ -13,7 +13,6 @@ import {
 } from '../../store/profile';
 import { useLearningStore } from '../../store/useLearningStore';
 import { activeGap } from '../../store/studyTime';
-import { useAtlasStore } from '../../store/useAtlasStore';
 import { makeDeck, systemOf, grade, type Attempt } from '../../data/practical';
 import { lessons } from '../../data/pathways';
 import cardiac from '../lab/heart';
@@ -136,7 +135,7 @@ it('migrates the unversioned store with separate bookmarks and round-trips versi
   const p = decode(JSON.stringify(old), ['heart']);
   expect(p).toMatchObject({ ...old, version: 2, bookmarks: ['heart'], minutes: 15 });
   expect(decode(encode(p))).toEqual(p);
-  useAtlasStore.getState().toggleBookmark('b_liver');
+  useLearningStore.getState().toggleBookmark('b_liver');
   expect(decode(encode(useLearningStore.getState())).bookmarks).toEqual(['b_liver']);
 });
 it('preserves older graded attempts and validation rejects inflated scores', () => {
